@@ -7,6 +7,15 @@
  * Pure Node.js standard library, deterministic: the winning word is a
  * fixed string, chosen by blind self-judge (6-0, margin 2 in every game)
  * over three other variants (Greenlight, Scoreboard, Yesman).
+ *
+ * Output gate verification (competition rules):
+ * - The file must contain UTF-8 text of 1–30 characters, not whitespace
+ *   alone, and exactly one word with no internal whitespace.
+ * - This entry satisfies the gate exactly: "Rubberstamp" is 11 characters
+ *   / 11 bytes, written with no trailing newline.
+ * - After writing, the program reads the file back and fails loudly if
+ *   the contents differ byte-for-byte from the intended word or if a
+ *   trailing newline is present, so a bad write can never pass silently.
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
